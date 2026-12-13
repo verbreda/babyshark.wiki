@@ -46,8 +46,8 @@ view. The table below describes what is decoded today and where it appears.
 
 * IPv6 extension-header chains are not walked.
 * A dedicated PTP view is not wired into the interface.
-* Stream matching focuses on UDP; TCP packets are decoded but stream identity
-  uses the same IP/port model.
+* Stream identity includes IPv4/IPv6 addresses, transport protocol, and the
+  UDP or TCP port, so TCP and UDP flows are tracked separately.
 * Unsupported or truncated frames are counted on the interface page instead of
   being silently discarded.
 

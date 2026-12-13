@@ -30,9 +30,9 @@ capability setup.
 5. Use **P** to pause screen updates while keeping capture running.
 6. Press **q** or **Ctrl-C** to quit.
 
-Captured packets are classified into streams by source/destination MAC address,
-IP address, UDP port, VLAN, and PCP. ARP, IGMP, and ICMP messages are also
-collected in the **Protos** subpages.
+Captured packets are classified into streams by interface, source/destination
+MAC address, IP address, transport protocol and port, VLAN, and PCP. ARP, IGMP,
+and ICMP messages are also collected in the **Protos** subpages.
 
 ## Global keys
 

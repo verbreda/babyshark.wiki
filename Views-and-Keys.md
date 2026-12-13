@@ -49,9 +49,10 @@ statistics.
 ## RAW — Raw packets
 
 Lists retained packets with ID, interface, destination/source MAC, and packet
-length. Selecting a packet shows a hex view; Ctrl+arrow and Ctrl+Page keys
-scroll it. The view also shows a decoded form where available. **F** marks the
-stream as a favorite.
+length. **TAB** cycles between the hex view, the decoded view, and a bandwidth
+graph. In the hex and decoded views, Ctrl+arrow and Ctrl+Page keys scroll the
+contents. In the graph view, `+` and `-` zoom the time window. **F** marks the
+stream as a favorite so it is not aged out.
 
 ## LOG — Capture log
 
@@ -67,8 +68,8 @@ they do not distort byte totals.
 
 ## PROTOS — Protocol details
 
-The Protos view has three subpages. Switch between them with the subpage tabs,
-the left/right arrow keys while the tab bar is active, or the mouse.
+The Protos view has three subpages. Switch between them with the **TAB** key,
+the subpage tabs, or the mouse.
 
 * **ARP** — observed ARP requests and replies, with clear (**C**).
 * **IGMP** — IGMP queries and reports, including IGMPv3 group records.

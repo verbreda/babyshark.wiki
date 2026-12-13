@@ -46,8 +46,9 @@ definition before pressing **space**.
 | `pktLenB` | Total frame length. Larger values increase bandwidth. |
 | `payloadLenB` | Payload length when `pktLenB` is not specified. |
 
-Each generated payload starts with a sequence number followed by a repeating
-byte pattern, which makes gaps and reordering visible on the receiving side.
+Each generated payload starts with a sequence number followed by an
+incrementing byte pattern, which makes gaps and reordering visible on the
+receiving side.
 
 ## XML example
 
