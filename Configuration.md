@@ -86,11 +86,14 @@ The `themes` element holds `<theme name="...">` entries. Each color attribute is
 an ncurses color index from 0 to 15. Missing attributes default to 0, so provide
 all of them for a predictable result.
 
-Built-in themes:
+Built-in themes, in the order shown on the Options page:
 
 * `modearcroot`
 * `midnightcommander`
 * `dark`
+
+`dark` is the default: when the file has no `appearance` element, or the
+element has no usable `selectedTheme`, a fresh profile starts on `dark`.
 
 A custom theme with the same name replaces the built-in one. Color attribute
 names are:
@@ -118,6 +121,7 @@ The `appearance` element selects the active theme:
 ```
 
 An unknown theme name prints a warning and keeps the default selection.
+A saved `selectedTheme` always overrides the built-in `dark` default.
 
 ## Complete example
 

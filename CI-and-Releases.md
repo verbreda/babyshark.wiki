@@ -8,7 +8,7 @@ pull request and has four jobs:
 | Job | What it does |
 | --- | --- |
 | Build Debug | Configures and builds with warnings as errors |
-| Build Release | Configures and builds, creates the Debian package, uploads it as an artifact |
+| Build Release | Configures and builds, creates the Debian package, verifies its control metadata, uploads it as an artifact |
 | Parser tests | Builds the `tests` configuration, runs `ctest`, generates Cobertura coverage with `gcovr` |
 | ASan/UBSan | Builds and tests with AddressSanitizer and UBSan; allowed to fail |
 
@@ -19,6 +19,10 @@ Additional behavior:
 * Artifacts include the `.deb`, `coverage.xml`, the coverage text summary, the
   last test log, and the sanitizer log.
 * Jobs run with `BABYSHARK_WERROR=ON` so new warnings fail the build.
+* The Release job inspects the `.deb` with `dpkg-deb` and fails if the generated
+  `preinst` is missing, if `libc6 (>= …)` or `libstdc++6 (>= …)` dependencies
+  are absent, or if the old build-time `libc6-dev` dependency reappears. The
+  pipeline installs `file` for `dpkg-shlibdeps`.
 
 CI is visible at:
 
@@ -33,7 +37,8 @@ A GitLab pipeline in `.gitlab-ci.yml` mirrors the same jobs.
 1. Checks out the tag with the submodule.
 2. Builds and runs the parser tests.
 3. Builds the Release binary with warnings as errors.
-4. Creates the Debian package.
+4. Creates the Debian package and verifies its generated `preinst` and runtime
+   dependencies.
 5. Publishes a GitHub Release and attaches the `.deb`.
 
 The workflow uses the repository's `GITHUB_TOKEN` with `contents: write`.

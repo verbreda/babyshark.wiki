@@ -15,14 +15,14 @@ Current release: **3.0.0**
 ## Features
 
 * VLAN-tagged Ethernet monitoring
-* IPv4 and IPv6 monitoring
+* IPv4 and IPv6 monitoring, with long IPv6 addresses abbreviated in tables
 * ARP, ICMP, ICMPv6, IGMP, and PTP parsing
 * UDP, TCP, and LLDP decoding
 * Raw packet hex view
 * Wired, wireless, and Bluetooth Ethernet interfaces
 * Test packet generation and transmission
 * Packet definitions stored in an XML file
-* NCurses color themes and mouse support
+* NCurses color themes (default: `dark`) and mouse support
 * Per-stream byte, packet, and wire-bandwidth statistics
 
 ## Quick start

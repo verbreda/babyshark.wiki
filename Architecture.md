@@ -16,7 +16,8 @@ src/            Common application code
   loglist.cpp     Rolling packet log
   mac_address.*   MAC address helpers
   ipv4_address.*  IPv4 address helpers
-  theme(s).cpp    ncurses color themes
+  ipv6_address.*  IPv6 address helpers (text form and column abbreviation)
+  theme(s).cpp    ncurses color themes (default: dark)
   tinyxml2.*      Vendored XML parser
 
 parsers/src/    Protocol parsers

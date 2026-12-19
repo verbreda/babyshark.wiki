@@ -12,7 +12,8 @@ BabyShark uses CMake and a C++17 compiler.
 | `libpcap-dev` >= 1.0 | Capture and injection |
 | `libncurses-dev` >= 6.0 | Terminal user interface |
 | `xxd` | Generates the embedded help text |
-| `dpkg-dev` | Debian package generation |
+| `dpkg-dev` and `file` | Debian package generation (`dpkg-shlibdeps`) |
+| `binutils` (`objdump`) | Generates the Debian `preinst` glibc check |
 | `gcovr` | Optional coverage reports |
 | `lcov` | Optional LCOV coverage target |
 
@@ -20,7 +21,7 @@ On Debian or Ubuntu:
 
 ```bash
 sudo apt-get install build-essential cmake xxd libpcap-dev libncurses-dev \
-    libcap2-bin dpkg-dev gcovr lcov
+    libcap2-bin dpkg-dev file gcovr lcov
 ```
 
 ## Clone
@@ -44,6 +45,13 @@ This creates:
 * `build/debug/babyshark`
 * `build/release/babyshark`
 * `build/release/babyshark_<version>_<arch>.deb`
+
+The Debian package is built with `CPACK_DEBIAN_PACKAGE_SHLIBDEPS` enabled, so
+its runtime dependencies (`libc6`, `libstdc++6`, `libpcap`, ncurses) come from
+`dpkg-shlibdeps` instead of a hard-coded list. A build step also produces a
+`preinst` script from the binary's `GLIBC_*` symbol versions; the package
+refuses to install on a target with an older glibc and prints the required
+version.
 
 ## Manual build
 
