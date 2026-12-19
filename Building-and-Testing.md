@@ -85,6 +85,10 @@ cmake --build build/tests --parallel
 ctest --test-dir build/tests --output-on-failure
 ```
 
+Each GoogleTest case is registered with CTest individually (28 cases), so
+failures are reported per case and a subset can be selected with
+`ctest -R TestBuild`. Use `ctest -N` to list them.
+
 The test executable can be run directly; an optional argument selects the pcap
 directory:
 
