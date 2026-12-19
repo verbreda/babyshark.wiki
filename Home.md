@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="babyshark-logo.jpg" alt="BabyShark logo" width="260">
+</p>
+
 # BabyShark Wiki
 
 **BabyShark** is a text-based, ncurses network monitoring and packet-debugging
