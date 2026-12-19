@@ -22,7 +22,7 @@ Download the latest package from the
 [releases page](https://github.com/verbreda/babyshark/releases), then run:
 
 ```bash
-sudo dpkg -i babyshark_3.0.0_amd64.deb
+sudo dpkg -i babyshark_3.1.0_amd64.deb
 ```
 
 If dependency resolution is needed:

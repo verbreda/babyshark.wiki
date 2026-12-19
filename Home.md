@@ -10,7 +10,7 @@ The primary goal is to monitor specific packet **streams** — packets that shar
 the same source and destination MAC, IP, UDP port, VLAN, and PCP values — and to
 show live per-stream totals and bandwidth.
 
-Current release: **3.0.0**
+Current release: **3.1.0**
 
 ## Features
 
@@ -31,7 +31,7 @@ Download the Debian package from the
 [releases page](https://github.com/verbreda/babyshark/releases), then install it:
 
 ```bash
-sudo dpkg -i babyshark_3.0.0_amd64.deb
+sudo dpkg -i babyshark_3.1.0_amd64.deb
 babyshark
 ```
 

@@ -48,18 +48,18 @@ The workflow uses the repository's `GITHUB_TOKEN` with `contents: write`.
 ```bash
 git checkout main
 git pull
-git tag -a v3.0.0 -m "BabyShark 3.0.0"
-git push origin v3.0.0
+git tag -a v3.1.0 -m "BabyShark 3.1.0"
+git push origin v3.1.0
 ```
 
 The tag push starts the release job. When it finishes, the package appears at:
 
 ```text
-https://github.com/verbreda/babyshark/releases/tag/v3.0.0
+https://github.com/verbreda/babyshark/releases/tag/v3.1.0
 ```
 
 The package filename uses the CMake project version, for example
-`babyshark_3.0.0_amd64.deb`. Bump `project(babyshark VERSION ...)` in
+`babyshark_3.1.0_amd64.deb`. Bump `project(babyshark VERSION ...)` in
 `CMakeLists.txt` before tagging a new version.
 
 To replace the package on an existing release, re-run the workflow; it uploads
