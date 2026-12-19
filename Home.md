@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="babyshark-logo.jpg" alt="BabyShark logo" width="260">
+  <img src="babyshark-banner.jpg" alt="BabyShark" width="100%">
 </p>
 
 # BabyShark Wiki
