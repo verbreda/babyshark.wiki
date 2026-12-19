@@ -28,8 +28,6 @@ CI is visible at:
 
 <https://github.com/verbreda/babyshark/actions/workflows/ci.yml>
 
-A GitLab pipeline in `.gitlab-ci.yml` mirrors the same jobs.
-
 ## Release workflow
 
 `.github/workflows/release.yml` runs when a tag matching `v*` is pushed. It:
