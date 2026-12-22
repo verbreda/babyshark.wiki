@@ -9,6 +9,7 @@ Options:
   -h, --help        show this help and exit
   -v, --version     show the version and exit
       --no-color    disable terminal colors
+      --no-colors   alias for --no-color
   config-file       optional XML configuration file to load
 ```
 
@@ -42,7 +43,7 @@ and ICMP messages are also collected in the **Protos** subpages.
 | Up / Down arrow | Move selection or scroll one line |
 | Page Up / Page Down | Move one page |
 | Home / End | Jump to the first or last entry |
-| Ctrl+Up / Ctrl+Down | Scroll the hex packet view one line |
+| Ctrl+Up / Ctrl+Down | Scroll the hex or help view one line |
 | Ctrl+Page Up / Ctrl+Page Down | Scroll the hex packet view one page |
 | Ctrl+Home / Ctrl+End | Jump to the first or last hex line |
 | `U` | Toggle mouse support |
@@ -62,7 +63,9 @@ and ICMP messages are also collected in the **Protos** subpages.
 | `R` | Reload interfaces after an IP change | Interfaces |
 | `F` | Set the capture filter | Interfaces |
 | `N` | Create a new packet definition | Pkts |
+| `C` | Copy the selected packet definition | Pkts |
 | `D` | Delete the selected packet definition | Pkts |
+| `TAB` | Toggle field editor and hex preview | Pkts |
 | `W` | Toggle wire/data statistics | L2, L3 |
 | `S` | Clear statistics | L2, L3 |
 | `N` | Toggle port names/numbers | L3 |

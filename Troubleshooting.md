@@ -99,6 +99,19 @@ traversed yet. The base IPv6 header and Fragment metadata are still shown, but
 upper-layer protocols behind an extension header are not decoded. This is a
 known limitation.
 
+## Build fails because `third_party/pcap_iface_mgr` is missing
+
+The interface/capture library is a git submodule. Initialize it before running
+CMake:
+
+```bash
+git submodule update --init --recursive
+```
+
+A fresh clone can also use `git clone --recurse-submodules`. If the directory is
+empty, CMake cannot find `interface_manager.hpp` or the `pcap_iface_mgr` target.
+See [Building and Testing](Building-and-Testing).
+
 ## Debugging with gdb
 
 Capture requires privileges, so gdb must run as root or with the same

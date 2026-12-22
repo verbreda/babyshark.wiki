@@ -6,10 +6,10 @@ BabyShark uses CMake and a C++17 compiler.
 
 | Package | Purpose |
 | --- | --- |
-| `cmake` >= 3.13 | Build system |
+| `cmake` >= 3.16 | Build system (also required by the vendored `pcap_iface_mgr`) |
 | `g++` with C++17 | Compiler |
 | `libc6-dev` | C library headers |
-| `libpcap-dev` >= 1.0 | Capture and injection |
+| `libpcap-dev` >= 1.5 | Capture, injection, and immediate mode |
 | `libncurses-dev` >= 6.0 | Terminal user interface |
 | `xxd` | Generates the embedded help text |
 | `dpkg-dev` and `file` | Debian package generation (`dpkg-shlibdeps`) |
@@ -26,13 +26,19 @@ sudo apt-get install build-essential cmake xxd libpcap-dev libncurses-dev \
 
 ## Clone
 
-The test build uses the vendored GoogleTest submodule:
+The build uses two submodules: `third_party/pcap_iface_mgr` provides interface
+discovery, capture/transmit, and per-interface statistics, and
+`googletest-src` provides the parser test framework:
 
 ```bash
 git clone https://github.com/verbreda/babyshark.git
 cd babyshark
 git submodule update --init --recursive
 ```
+
+If `third_party/pcap_iface_mgr` is empty, the CMake configure step fails. Run
+the submodule command above (or clone with
+`git clone --recurse-submodules`) before configuring.
 
 ## Build everything
 
@@ -99,7 +105,9 @@ directory:
 
 The `tests` build type enables coverage instrumentation and GoogleTest. If the
 `googletest-src` submodule is missing, CMake falls back to a system GoogleTest.
-If neither is available, the test target is skipped with a warning.
+If neither is available, the test target is skipped with a warning. The
+`third_party/pcap_iface_mgr` submodule is always required, including for test
+builds.
 
 ## Coverage
 

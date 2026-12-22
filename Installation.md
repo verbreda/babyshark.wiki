@@ -64,9 +64,13 @@ change capabilities.
 ```bash
 git clone https://github.com/verbreda/babyshark.git
 cd babyshark
+git submodule update --init --recursive
 ./build_all.sh
 sudo dpkg -i build/release/babyshark_*.deb
 ```
+
+The submodule step fetches `third_party/pcap_iface_mgr` (required to build) and
+the optional GoogleTest sources used by the parser test build.
 
 For manual CMake commands, test builds, and options, see
 [Building and Testing](Building-and-Testing).

@@ -11,8 +11,9 @@ It sits between a full packet analyzer such as Wireshark and a command-line
 tool such as tcpdump.
 
 The primary goal is to monitor specific packet **streams** — packets that share
-the same source and destination MAC, IP, UDP port, VLAN, and PCP values — and to
-show live per-stream totals and bandwidth.
+the same interface, source and destination MAC and IP addresses, transport
+protocol and port, VLAN, and PCP values — and to show live per-stream totals and
+bandwidth.
 
 Current release: **3.1.0**
 

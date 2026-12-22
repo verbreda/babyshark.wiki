@@ -51,8 +51,9 @@ statistics.
 Lists retained packets with ID, interface, destination/source MAC, and packet
 length. **TAB** cycles between the hex view, the decoded view, and a bandwidth
 graph. In the hex and decoded views, Ctrl+arrow and Ctrl+Page keys scroll the
-contents. In the graph view, `+` and `-` zoom the time window. **F** marks the
-stream as a favorite so it is not aged out.
+contents; the same Ctrl+Up/Ctrl+Down bindings scroll the HELP page. In the graph
+view, `+` and `-` zoom the time window. **F** marks the stream as a favorite so
+it is not aged out.
 
 ## LOG — Capture log
 
@@ -80,8 +81,8 @@ page.
 
 ## GEN — Generator
 
-Controls test-packet transmission. Select a port, assign a packet definition
-with its letter (`a`, `b`, …), and press **space** to start or stop
+Controls test-packet transmission. Select an interface, assign a packet
+definition with its letter (`a`, `b`, …), and press **space** to start or stop
 transmission. The page lists definitions and their assigned interfaces. See
 [Packet Generation](Packet-Generation).
 
